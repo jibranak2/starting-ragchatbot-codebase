@@ -220,29 +220,99 @@ header h1 {
 
 /* Collapsible Sources */
 .sources-collapsible {
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
 }
 
 .sources-collapsible summary {
     cursor: pointer;
-    padding: 0.25rem 0.5rem;
-    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
     font-weight: 500;
+    user-select: none;
+    list-style: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sources-collapsible summary::-webkit-details-marker {
+    display: none;
 }
 
 .sources-collapsible summary:hover {
+    background: rgba(37, 99, 235, 0.12);
+    border-color: var(--primary-color);
     color: var(--text-primary);
 }
 
 .sources-collapsible[open] summary {
-    margin-bottom: 0.25rem;
+    background: rgba(37, 99, 235, 0.12);
+    border-color: var(--primary-color);
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+}
+
+.sources-icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.sources-count {
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0 0.35rem;
+    border-radius: 10px;
+    line-height: 1.5;
 }
 
 .sources-content {
-    padding: 0 0.5rem 0.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 0.25rem;
+}
+
+.source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
+    font-size: 0.775rem;
+    text-decoration: none;
+    white-space: nowrap;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+a.source-pill:hover {
+    background: rgba(37, 99, 235, 0.15);
+    border-color: var(--primary-color);
+    color: #93c5fd;
+}
+
+.source-pill-static {
+    cursor: default;
+}
+
+.source-icon {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    opacity: 0.7;
 }
 
 /* Markdown formatting styles */
@@ -443,6 +513,34 @@ header h1 {
     border-radius: 8px;
     border: 1px solid rgba(34, 197, 94, 0.2);
     margin: 0.5rem 0;
+}
+
+/* New Chat Button */
+.new-chat-btn {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: none;
+    transition: color 0.2s ease;
+    width: 100%;
+    text-align: left;
+    display: block;
+}
+
+.new-chat-btn:hover,
+.new-chat-btn:focus {
+    color: var(--primary-color);
+    outline: none;
+    box-shadow: none;
 }
 
 /* Sidebar Headers */

@@ -9,7 +9,8 @@ class AIGenerator:
 
 Search Tool Usage:
 - Use the search tool **only** for questions about specific course content or detailed educational materials
-- **One search per query maximum**
+- Use the **get_course_outline** tool for outline or structure queries — it returns the course title, link, and complete lesson list
+- **One tool call per query maximum**
 - Synthesize search results into accurate, fact-based responses
 - If search yields no results, state this clearly without offering alternatives
 
@@ -37,7 +38,7 @@ Provide only the direct answer to what was asked.
         self.base_params = {
             "model": self.model,
             "temperature": 0,
-            "max_tokens": 800
+            "max_tokens": 1200
         }
     
     def generate_response(self, query: str,
